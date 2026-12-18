@@ -1,7 +1,7 @@
-# Team-TBD-CCSFEN1L
+# Team Bugbytes
 
 | Developers| Roles |
 | --- | --- |
-|Jian Kristian Gapatan | Project Lead, TBD* |
-| Alfonso Gabriel Abrenilla| TBD |
-| Zairiel Clarion| TBD |
+|Jian Kristian Gapatan | Project Lead/Scrum Master |
+| Alfonso Gabriel Abrenilla| Technical Lead, QA |
+| Zairiel Clarion| Research & Daata Lead |
