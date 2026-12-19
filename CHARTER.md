@@ -1,7 +1,7 @@
-# Team Charter: Team Kalasag
+# Team Charter: Team BugBytes
 **Course:** CCSFEN1L Software Engineering · 2nd Term, A.Y. 2026-2027
 
-**Version:** 1, revised at the Week 6 checkpoint (first signed in Week 1)
+**Version:** 1
 
 ## 1. Purpose
 
@@ -97,5 +97,5 @@ We have read this charter and agree to follow it. We will revisit it at the Week
 | Member | Signed (typed) | Date |
 | --- | --- | --- |
 | Gapatan, Jian Kristian E. | Gapatan, Jian Kristian E. | Week 1 |
-| Abrenilla, Alfonso | Ben Santos | Week 1 |
+| Abrenilla, Alfonso | Abrenilla, Alfonso | Week 1 |
 | Clarion, Zairiel  | Clarion, Zairiel | Week 1 |
