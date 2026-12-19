@@ -1,4 +1,10 @@
 # Topic Bank: Team BugBytes
+<<<<<<< HEAD
+=======
+
+> **Sample for class demonstration.** This file composes of the compilation of Team ByteForge's ideas.
+
+>>>>>>> 2a639269a92a01a18364386c4e914e323f596261
 We add one entry after every lab (Labs 01 to 10) using the template from the Laboratory Module. Scores are team averages from 1 to 5. **Interest** is how much we want to spend a thesis term on the idea. **Feasibility** covers data access, compute, skills, and time (5 = easy).
 
 ## Proposed Topics
