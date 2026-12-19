@@ -1,4 +1,4 @@
-# Team Charter: Team Kalasag
+# Team Charter: Team BugBytes
 **Course:** CCSFEN1L Software Engineering · 2nd Term, A.Y. 2026-2027
 
 **Version:** 1, revised at the Week 6 checkpoint (first signed in Week 1)
