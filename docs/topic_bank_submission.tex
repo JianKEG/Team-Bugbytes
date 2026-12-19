@@ -1,0 +1,288 @@
+% =============================================================================
+%  CCSFEN1L Software Engineering | Topic Bank Submission (3 thesis ideas)
+%  2nd Term, A.Y. 2026-2027                                     A4 paper
+%
+%  This file uses no packages: it compiles with plain LaTeX on any
+%  installation (pdfLaTeX, XeLaTeX, or LuaLaTeX; Overleaf's default works).
+%
+%  HOW TO USE
+%  1. Fill in the team details in PART A below.
+%  2. Fill in the three topics in PART B, best idea first (Rank 1).
+%     Replace every \hint{...} with your own text (delete the \hint command).
+%  3. Mark compute options with \yes or \no. Set the two 1-5 scores in the
+%     last two braces of \begin{topic}: {interest}{feasibility}.
+%  4. Compile twice, so that the page count in the footer is correct.
+%  5. Submit the PDF, and commit this .tex file to docs/ in your repository.
+% =============================================================================
+\documentclass[a4paper,11pt]{article}
+
+% ---------------------------------------------------------------- A4 page layout
+% 210 mm x 297 mm, 25 mm side margins, 20 mm top margin
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{297mm}
+\ifdefined\pdfpagewidth \pdfpagewidth=\paperwidth \pdfpageheight=\paperheight \fi
+\ifdefined\pagewidth \pagewidth=\paperwidth \pageheight=\paperheight \fi
+\setlength{\hoffset}{0pt}
+\setlength{\voffset}{0pt}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{\dimexpr 25mm - 1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{\dimexpr 20mm - 1in\relax}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\textheight}{245mm}
+\setlength{\footskip}{12mm}
+
+% ---------------------------------------------------------------- font
+% LaTeX's standard font, Computer Modern. For a sans-serif look instead,
+% remove the % at the start of the next line.
+% \renewcommand{\familydefault}{\sfdefault}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\fboxsep}{6pt}
+\setlength{\fboxrule}{0.5pt}
+\renewcommand{\arraystretch}{1.35}
+
+% ---------------------------------------------------------------- helpers
+% Placeholder text, in italics. Replace \hint{...} with your answer.
+\newcommand{\hint}[1]{\textit{#1}}
+% Check boxes: \yes is ticked, \no is empty
+\newcommand{\tickbox}[1]{{\setlength{\unitlength}{1pt}\raisebox{-0.5pt}{\begin{picture}(8,8)\put(0,0){\framebox(8,8){}}#1\end{picture}}}}
+\newcommand{\no}{\tickbox{}}
+\newcommand{\yes}{\tickbox{\put(0,0.3){\makebox(8,8){\footnotesize$\times$}}}}
+% Small heading inside boxes and tables
+\newcommand{\caps}[1]{\textbf{\footnotesize\MakeUppercase{#1}}}
+% A full-width box
+\newcommand{\fullbox}[1]{\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \setlength{\parskip}{3pt}#1}}}
+% One answer field: a label and a framed box
+\newcommand{\field}[2]{\par\vspace{5pt}\fullbox{\caps{#1}\par\vspace{1pt}#2}\par}
+% A line to write or sign on
+\newcommand{\writeline}[1]{\rule[-0.4ex]{#1}{0.4pt}}
+
+% ---------------------------------------------------------------- topic environment
+% \begin{topic}{rank}{working title}{source lab}{paradigm}{interest 1-5}{feasibility 1-5}
+\makeatletter
+\newenvironment{topic}[6]{%
+  \expandafter\gdef\csname tb@title@#1\endcsname{#2}%
+  \expandafter\gdef\csname tb@lab@#1\endcsname{#3}%
+  \expandafter\gdef\csname tb@int@#1\endcsname{#5}%
+  \expandafter\gdef\csname tb@fea@#1\endcsname{#6}%
+  \clearpage
+  \noindent\rule{\linewidth}{1.2pt}\par\vspace{2pt}
+  \noindent\caps{Topic #1 \textbar\ #3 \textbar\ #4}\hfill\fbox{\textbf{Rank #1}}\par\vspace{4pt}
+  {\Large\bfseries #2\par}\vspace{6pt}
+  Team interest: \textbf{#5}/5\quad\textbar\quad Feasibility: \textbf{#6}/5\par\vspace{2pt}
+  \noindent\rule{\linewidth}{0.4pt}\par
+}{\par}
+\newcommand{\topicfield}[2]{\csname tb@#1@#2\endcsname}
+
+% ---------------------------------------------------------------- footer with "Page X of Y"
+\def\ps@topicbank{%
+  \let\@oddhead\@empty \let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize CCSFEN1L Software Engineering \textbar\ Topic Bank Submission
+    \textbar\ \TeamName\hfil Page \thepage\ of \pageref{tb@lastpage}}%
+  \let\@evenfoot\@oddfoot}
+\AtEndDocument{\label{tb@lastpage}}
+\makeatother
+\pagestyle{topicbank}
+
+% =============================================================================
+%  PART A | TEAM DETAILS (fill in)
+% =============================================================================
+\newcommand{\TeamName}{Bugbytes}
+\newcommand{\Section}{BSCS241A}
+\newcommand{\Repository}{https://github.com/JianKEG/Team-Bugbytes}
+\newcommand{\DateSubmitted}{December 17, 2026}
+\newcommand{\Adviser}{ (if already assigned)}
+% Members: full name and role
+\newcommand{\MemberOne}{Gapatan, Jian Kristian E.}   \newcommand{\RoleOne}{Project Lead / Scrum Master}
+\newcommand{\MemberTwo}{Abrenilla, Alfonso Gabriel M.}   \newcommand{\RoleTwo}{Technical Lead and QA}
+\newcommand{\MemberThree}{Clarion, Zairiel B.} \newcommand{\RoleThree}{Research and Data Lead}
+
+\begin{document}
+\thispagestyle{topicbank}
+
+% ---------------------------------------------------------------- title block
+\noindent\rule{\linewidth}{1.2pt}\par\vspace{4pt}
+\caps{CCSFEN1L Software Engineering \textbar\ 2nd Term, A.Y. 2026-2027}\par\vspace{6pt}
+{\LARGE\bfseries Topic Bank Submission\par}\vspace{4pt}
+{\large Three thesis ideas, ranked\par}\vspace{6pt}
+\noindent\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+
+% ---------------------------------------------------------------- team details
+\noindent\begin{tabular}{@{}p{33mm}p{122mm}@{}}
+  \textbf{Team name}      & \TeamName \\
+  \textbf{Section}        & \Section \\
+  \textbf{Repository}     & \texttt{\Repository} \\
+  \textbf{Adviser}        & \Adviser \\
+  \textbf{Date submitted} & \DateSubmitted \\
+\end{tabular}
+
+\vspace{8pt}
+\noindent\begin{tabular}{@{}p{93mm}p{62mm}@{}}
+  \hline
+  \caps{Member} & \caps{Role} \\ \hline
+  \MemberOne   & \RoleOne \\
+  \MemberTwo   & \RoleTwo \\
+  \MemberThree & \RoleThree \\
+\end{tabular}
+
+\vspace{12pt}
+\fullbox{\caps{Instructions}\par\small
+  \begin{enumerate}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item Choose your team's \textbf{three strongest ideas} from \texttt{TOPIC\_BANK.md} and rank them; Rank 1 is the topic you most want to propose.
+    \item Fill in every field for each topic, one page per topic. Write in plain, specific sentences, and replace all hint text in italics.
+    \item Cite at least \textbf{two sources} per topic in IEEE style for the closest existing work.
+    \item Score each topic from 1 to 5 for \textbf{team interest} and \textbf{feasibility} (data access, compute, and skills within one term).
+    \item Every member reviews the final version before submission (page \pageref{sec:signoff}).
+    \item Grading: 50 points for this submission and 50 points from the peer evaluation (see the rubric).
+  \end{enumerate}}
+
+% =============================================================================
+%  PART B | THE THREE TOPICS (fill in; best idea first)
+%  \begin{topic}{rank}{working title}{source lab}{paradigm}{interest}{feasibility}
+% =============================================================================
+
+% ------------------------------------------------------------------ TOPIC 1
+\begin{topic}{1}{HealthForesight: A model that predicts malnutrtion}{Lab 03}{Machine Learning}{5}{4}
+
+\field{Idea (one sentence)}{{We will build and evaluate each province's child malnutrition rate (stunting, underweight, wasting) from public data, then show the estimates on a map.}}
+
+\field{Problem it addresses}{{National nutrition surveys are expensive and run only every few years. Between surveys, nutrition offices and DepEd divisions plan feeding programs with outdated numbers.}}
+
+\field{Closest existing work}{\hint{Summarize one or two studies or systems and how your idea differs from them.}
+  \begin{enumerate}\small\setlength{\itemsep}{0pt}
+    \item[{[1]}] \hint{V. T. S. Van et al., “Predicting undernutrition among elementary schoolchildren in the Philippines using machine learning algorithms,” Nutrition, vol. 96, p. 111571, Dec. 2021, doi: 10.1016/j.nut.2021.111571.}
+    \item[{[2]}] \hint{M. K. a. O. Yiu, C. G. M. Pastor, G. J. C. Candano, E. D. P. Miro, V. A. A. Antonio, and C. K. C. Go, Applying XGBoost, neural networks, and oversampling in the undernutrition classification of school-aged children in the Philippines, vol. 3132. 2024, p. 030001. doi: 10.1063/5.0213404.}
+  \end{enumerate}}
+
+\field{Data needed}{{Malnutrition rate from public data such as poverty statistics and satellite night-lights.}}
+
+\field{Compute needed}{\no~Google Colab \quad \yes~Laptop \quad \no~Simulator \quad \no~Device (phone, microcontroller, sensor)\par
+  \hint{Details: GPU hours, device model, or simulator, if known.}}
+
+\field{Biggest risk}{{Provincial rates for ages 5 to 10 may not be published. If only under-5 rates exist (OPT+), the thesis switches to early-childhood malnutrition. With about 80 provinces, the dataset is also small.}}
+
+\field{Explanation of our work}{Scholarship Finder. A chatbot designed to present to students what Philippine scholarships they are eligible for by going through the official scholarship rules straight from the agencies like DOST-SEI, CHED, local governments, and universities. Existing machine learning work mostly supports institutions in selecting awardees. Nguyen-Hoang et al. (2024) predicted qualification for one merit scholarship at a Vietnamese university from GPA and extracurricular points, with a balanced accuracy of 86.75\%. Kanwal et al. (2024) applied the C4.5 decision tree to one Pakistani university's data and reported 95.62\% accuracy, compared against accuracies reported by other studies. Bambi et al. (2026) predicted the academic performance of Nigerian university students and used it to sort them into recommended, waitlisted, or not recommended groups. EduScholar AI (Mahesh et al., 2026) matches student-entered profiles to scholarship schemes but reports no accuracy figures. None of these systems start from the text of official scholarship guidelines. On the Philippine side, Serrano et al. (2021) evaluated UPOU's chatbot, which uses keyword matching, accepts English or Filipino, and had trouble with complex or specific questions. Its users did not ask about scholarships, though, so the study can only hint that a keyword approach may not handle detailed eligibility questions. The biggest risk we identified is that a wrong "you don't qualify" answer could make a student skip a real chance, and guidelines change every year.\\
+
+Abrenilla: Researched for relevant information and related literature
+Clarion: Checked the information presented and proofread it.
+Gapatan: Presented the topic idea \& researched relevant information.
+}
+\end{topic}
+
+% ------------------------------------------------------------------ TOPIC 2
+\begin{topic}{2}{Scholarship Finder}{Lab 04}{Generative AI and LLMs}{4}{4}
+
+\field{Idea (one sentence)}{{ A chatbot that reads official scholarship guidelines (DOST-SEI, CHED, LGU, and university scholarships) and tells a student which ones they may qualify for, citing the exact section and linking the official page. It accepts questions in English, Filipino, or Taglish.}}
+
+\field{Problem it addresses}{{Scholarship information is scattered across many sites, each with its own requirements and deadlines. Students miss scholarships they qualify for.}}
+
+\field{Closest existing work}{\hint{Summarize one or two studies or systems and how your idea differs from them.}
+  \begin{enumerate}\small\setlength{\itemsep}{0pt}
+    \item[{[1]}] \hint{B. J. Bambi, O. Lala, A. Onamade, O. Oduwole, and A. Onyezewe, “Scholarship award recommendation system using predictive modeling and ensemble learning,” International Journal of Information Technology and Computer Science, vol. 18, no. 3, pp. 45–56, Jun. 2026, doi: 10.5815/ijitcs.2026.03.04.}
+    \item[{[2]}] \hint{J. Serrano V., J. A. C. Belegal, A. Ma. E. F. Cañas-Llamas, L. P. Petrasanta, and M. C. Almodiel, “Ask ISKA and ISKOU: Analysis of UPOU’s chatbot for Information support services,” International Journal on Open and Distance e-Learning, vol. 7, no. 1, Jun. 2021, [Online]. Available: https://ijodel.upou.edu.ph/ijodel/article/view/45}
+  \end{enumerate}}
+
+\field{Data needed}{{Public scholarship guidelines and announcements, saved as PDFs or web pages with their publication dates.}}
+
+\field{Compute needed}{\yes~Google Colab \quad \yes~Laptop \quad \no~Simulator \quad \yes~Device (phone, microcontroller, sensor)\par
+  \hint{Details, if known.}}
+
+\field{Biggest risk}{A wrong "you don't qualify" answer could make a student skip a real chance. Guidelines also change every year.}
+
+\field{Explanation of our work}{Scholarship Finder. A chatbot designed to present to students what Philippine scholarships they are eligible for by going through the official scholarship rules straight from the agencies like DOST-SEI, CHED, local governments, and universities. Existing machine learning work mostly supports institutions in selecting awardees. Nguyen-Hoang et al. (2024) predicted qualification for one merit scholarship at a Vietnamese university from GPA and extracurricular points, with a balanced accuracy of 86.75\%. Kanwal et al. (2024) applied the C4.5 decision tree to one Pakistani university's data and reported 95.62\% accuracy, compared against accuracies reported by other studies. Bambi et al. (2026) predicted the academic performance of Nigerian university students and used it to sort them into recommended, waitlisted, or not recommended groups. EduScholar AI (Mahesh et al., 2026) matches student-entered profiles to scholarship schemes but reports no accuracy figures. None of these systems start from the text of official scholarship guidelines. On the Philippine side, Serrano et al. (2021) evaluated UPOU's chatbot, which uses keyword matching, accepts English or Filipino, and had trouble with complex or specific questions. Its users did not ask about scholarships, though, so the study can only hint that a keyword approach may not handle detailed eligibility questions. The biggest risk we identified is that a wrong "you don't qualify" answer could make a student skip a real chance, and guidelines change every year.
+
+Abrenilla: Researched for relevant information and related literature
+Clarion:: Checked the information presented and proofread it.
+Gapatan: Presented the topic idea \& researched relevant information.
+
+}
+\end{topic}
+
+% ------------------------------------------------------------------ TOPIC 3
+\begin{topic}{3}{Government spending anomaly finder}{Lab 04}{Machine learning}{4}{3}
+
+\field{Idea (one sentence)}{{ Flag unusual government procurement contracts in PhilGEPS for human review: unit prices far above what other agencies paid for the same item, the same suppliers winning repeatedly, and purchases split into many small contracts just under the public-bidding threshold.}}
+
+\field{Problem it addresses}{{ Overpricing and rigged bids waste public funds. Audits find them late, usually after the money is spent, and no one can manually review every contract.}}
+
+\field{Closest existing work}{{Summarize one or two studies or systems and how your idea differs from them.}
+  \begin{enumerate}\small\setlength{\itemsep}{0pt}
+    \item[{[1]}] \hint{M. Fazekas, I. J. Tóth, and L. P. King, “An objective corruption risk index using public procurement data,” European Journal on Criminal Policy and Research, vol. 22, no. 3, pp. 369–397, Apr. 2016, doi: 10.1007/s10610-016-9308-z.}
+  \end{enumerate}}
+
+\field{Data needed}{Bid notices and contract awards from the PhilGEPS Open Data portal; COA annual audit reports to check our flags against.}
+
+\field{Compute needed}{\yes~Google Colab \quad \yes~Laptop \quad \no~Simulator \quad \no~Device (phone, microcontroller, sensor)\par
+  \hint{Details, if known.}}
+
+\field{Biggest risk}{No official list of "bad" contracts. PhilGEPS records are also incomplete, with missing prices or suppliers.}
+
+\field{Explanation of our work}{Government Spending Anomaly Finder. A tool designed to flag suspicious contracts in PhilGEPS, the Philippine government procurement system, by scanning for warning signs such as inflated prices, repeat supplier wins, and purchases split to avoid public bidding. It will produce a list of flagged contracts for human reviewers, helping auditors catch problems earlier. The closest existing work is Fazekas et al. (2016), who used public electronic procurement records in Hungary to identify "red flags" and linked them to restricted competition and repeat contract awards to the same company. They validated the resulting index against firm profitability, the ratio of contract value to estimated price, politician ownership, and tax-haven registration. Our literature review still has to confirm whether anyone has applied such indicators to PhilGEPS. Comparing prices across agencies and detecting purchases split below the bidding threshold are our own proposed indicators, and we will look for supporting sources. The biggest risk is that there is no official list of "bad" contracts to validate against, and PhilGEPS records can have missing prices or suppliers.\\
+
+Abrenilla: Presented the topic idea and researched relevant information for the topic.
+Clarion: Checked the information presented and proofread it.
+Gapatan: Presented the topic idea \& researched relevant literature.}
+\end{topic}
+
+% =============================================================================
+%  PART C | SUMMARY AND SIGN-OFF (the table fills itself from Part B)
+% =============================================================================
+\clearpage
+{\Large\bfseries Ranking Summary\par}\vspace{8pt}
+\noindent\begin{tabular}{@{}c p{58mm} l c c c@{}}
+  \hline
+  \caps{Rank} & \caps{Working title} & \caps{From} & \caps{Interest} & \caps{Feasibility} & \caps{Total} \\ \hline
+  1 & \topicfield{title}{1} & \topicfield{lab}{1} & \topicfield{int}{1} & \topicfield{fea}{1} & \the\numexpr\topicfield{int}{1}+\topicfield{fea}{1}\relax \\
+  2 & \topicfield{title}{2} & \topicfield{lab}{2} & \topicfield{int}{2} & \topicfield{fea}{2} & \the\numexpr\topicfield{int}{2}+\topicfield{fea}{2}\relax \\
+  3 & \topicfield{title}{3} & \topicfield{lab}{3} & \topicfield{int}{3} & \topicfield{fea}{3} & \the\numexpr\topicfield{int}{3}+\topicfield{fea}{3}\relax \\
+  \hline
+\end{tabular}
+
+\vspace{10pt}
+\field{Why Rank 1 is our first choice}{HealthForesight is our first choice because it addresses a real gap: national nutrition surveys are expensive and infrequent, so nutrition offices and DepEd divisions plan feeding programs with outdated numbers, and our model would give them fresher province-level estimates on a map. It builds on proven work, since Siy Van et al. (2022) and Ong Yiu et al. (2024) showed that undernutrition can be predicted with machine learning, and Jean et al. (2016) showed that public data like satellite imagery can stand in for costly surveys. Our team rated it 5/5 in interest and 4/5 in feasibility, and it needs only a laptop and tools we can use, Python with pandas, scikit-learn, and geopandas. We would switch to Scholarship Finder if the provincial malnutrition data turns out to be unavailable or too small to train a reliable model, since about 80 provinces is already a limited dataset.}
+
+\vspace{14pt}
+{\large\bfseries Team Sign-off\par}\label{sec:signoff}\vspace{4pt}
+We confirm that every member has read this submission, that the ideas are our own, and that every source we used is cited.\par\vspace{10pt}
+{\renewcommand{\arraystretch}{2.4}%
+\noindent\begin{tabular}{@{}p{72mm}p{48mm}p{30mm}@{}}
+  \caps{Member} & \caps{Signature} & \caps{Date} \\ \hline
+  \MemberOne   & \writeline{45mm} & \writeline{28mm} \\
+  \MemberTwo   & \writeline{45mm} & \writeline{28mm} \\
+  \MemberThree & \writeline{45mm} & \writeline{28mm} \\
+\end{tabular}}
+
+\vspace{16pt}
+\fullbox{\caps{For the instructor}\par\vspace{4pt}
+  Decision:\quad \no~Approved as ranked \quad \no~Approved, use Rank \writeline{8mm} \quad \no~Revise and resubmit\par\vspace{10pt}
+  Remarks:\par\vspace{12pt}
+  \writeline{\linewidth}\par\vspace{12pt}
+  \writeline{\linewidth}\par\vspace{14pt}
+  Signature \writeline{60mm}\hfill Date \writeline{35mm}}
+
+\vspace{10pt}
+\field{References}{
+Bambi, B. J., Lala, O., Onamade, A., Oduwole, O., \& Onyezewe, A. (2026). Scholarship award recommendation system using predictive modeling and ensemble learning. International Journal of Information Technology and Computer Science, 18(3), 45–56. https://doi.org/10.5815/ijitcs.2026.03.04\\ 
+
+Fazekas, M., Tóth, I. J., \& King, L. P. (2016). An objective corruption risk index using public procurement data. European Journal on Criminal Policy and Research, 22(3), 369–397. https://doi.org/10.1007/s10610-016-9308-z\\
+
+Jean, N., Burke, M., Xie, M., Davis, W. M., Lobell, D. B., \& Ermon, S. (2016). Combining satellite imagery and machine learning to predict poverty. Science, 353(6301), 790–794. https://doi.org/10.1126/science.aaf7894\\
+
+Kanwal, B., Shoukat, R. S., Rehman, S. U., Kundi, M., AlSaedi, T., \& Alahmadi, A. (2024). A new framework for scholarship predictor using a machine learning approach. Intelligent Automation \& Soft Computing, 39(5), 829–854. https://doi.org/10.32604/iasc.2024.054645 \\
+
+Mahesh, K., Anees, Nainika, C., \& Nazneen, J. (2026). EduScholar AI: AI-powered scholarship recommendation system. International Journal of Engineering Research\& Technology, 15(7). https://doi.org/10.5281/zenodo.21673286 \\
+
+Nguyen-Hoang, T.-A., Hoang, N. C., Hua, P. T., Nguyen Thi, M.-T., Ta, T.-T., Nguyen, T., Tan-Vo, K., Dinh, N.-T., \& Nguyen, H.-T. (2024). Advancing scholarship management: A blockchain-enhanced platform with privacy-secure identities and AI-driven recommendations. IEEE Access, 12, 168060–168090. https://doi.org/10.1109/ACCESS.2024.3486078 \\
+
+Ong Yiu, M. K. A., Pastor, C. G. M., Candano, G. J. C., Miro, E. D. P., Antonio, V. A. A., \& Go, C. K. C. (2024). Applying XGBoost, neural networks, and oversampling in the undernutrition classification of school-aged children in the Philippines. AIP Conference Proceedings, 3128(1). https://doi.org/10.1063/5.0213404\\
+
+Serrano, J. V., Belegal, J. A. C., Cañas-Llamas, A. M. E. F., Petrasanta, L. P., \& Almodiel, M. C. (2021). Ask Iska and IskOU: Analysis of UPOU's chatbot for information support services. International Journal on Open and Distance e-Learning, 7(1), 63–78. https://ijodel.upou.edu.ph/ijodel/article/view/45\\
+
+Siy Van, V. T., Antonio, V. A., Siguin, C. P., Gordoncillo, N. P., Sescon, J. T., Go, C. C., \& Miro, E. P. (2022). Predicting undernutrition among elementary schoolchildren in the Philippines using machine learning algorithms. Nutrition, 96. https://doi.org/10.1016/j.nut.2021.111571\\
+}
+\end{document}
