@@ -1,3 +1,34 @@
+# Topic Bank: Team BugBytes
+<<<<<<< HEAD
+=======
+
+> **Sample for class demonstration.** This file composes of the compilation of Team ByteForge's ideas.
+
+>>>>>>> 2a639269a92a01a18364386c4e914e323f596261
+We add one entry after every lab (Labs 01 to 10) using the template from the Laboratory Module. Scores are team averages from 1 to 5. **Interest** is how much we want to spend a thesis term on the idea. **Feasibility** covers data access, compute, skills, and time (5 = easy).
+
+## Proposed Topics
+
+| Idea | Paradigm | Lab | Interest | Feasibility | Status |
+| --- | --- | --- | --- | --- | --- |
+| HealthForesight: Model That Predicts Malnutrition | Classical machine learning, geospatial | --- | 5 | 4 | Proposed |
+| Scholarship Finder | Natural language processing, retrieval-augmented generation | --- | 4 | 4 | Proposed |
+| Government Spending Anomaly Finder | Classical machine learning, anomaly detection | --- | 4 | 3 | Proposed |
+| --- | --- | --- | --- | --- | --- |
+
+---
+
+## Review of Related Literature List
+
+| Topic | RRL1 | RRL2 | RRL3 | RRL4 | RRL5 |
+| --- | --- | --- | --- | --- | --- |
+| HealthForesight: Model That Predicts Malnutrition | Siy Van et al. (2022), "Predicting undernutrition among elementary schoolchildren in the Philippines using machine learning algorithms," *Nutrition*, 96, [doi](https://doi.org/10.1016/j.nut.2021.111571) | Ong Yiu et al. (2024), "Applying XGBoost, neural networks, and oversampling in the undernutrition classification of school-aged children in the Philippines," *AIP Conf. Proc.*, 3128(1), [doi](https://doi.org/10.1063/5.0213404) | Jean et al. (2016), "Combining satellite imagery and machine learning to predict poverty," *Science*, 353(6301), pp. 790–794, [doi](https://doi.org/10.1126/science.aaf7894) | --- | --- |
+| Scholarship Finder | Nguyen-Hoang et al. (2024), "Advancing scholarship management: A blockchain-enhanced platform with privacy-secure identities and AI-driven recommendations," *IEEE Access*, 12, pp. 168060–168090, [doi](https://doi.org/10.1109/ACCESS.2024.3486078) | Kanwal et al. (2024), "A new framework for scholarship predictor using a machine learning approach," *Intell. Autom. Soft Comput.*, 39(5), pp. 829–854, [doi](https://doi.org/10.32604/iasc.2024.054645) | Bambi et al. (2026), "Scholarship award recommendation system using predictive modeling and ensemble learning," *IJITCS*, 18(3), pp. 45–56, [doi](https://doi.org/10.5815/ijitcs.2026.03.04) | Mahesh et al. (2026), "EduScholar AI: AI-powered scholarship recommendation system," *IJERT*, 15(7), [link](https://www.ijert.org/research/eduscholar-ai-ai-powered-scholarship-recommendation-system-IJERTV15IS070495.pdf) | Serrano et al. (2021), "Ask Iska and IskOU: Analysis of UPOU's chatbot for information support services," *IJODeL*, 7(1), pp. 63–78, [link](https://ijodel.upou.edu.ph/ijodel/article/view/45) |
+| Government Spending Anomaly Finder | Fazekas, Tóth, and King (2016), "An objective corruption risk index using public procurement data," *Eur. J. Crim. Policy Res.*, 22(3), pp. 369–397, [doi](https://doi.org/10.1007/s10610-016-9308-z) | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
+
+---
+
 ## 1. HealthForesight: model that predicts malnutrtion
 
 - **Idea:** Estimate each province's child malnutrition rate (stunting, underweight,
@@ -27,7 +58,7 @@ provinces, the dataset is also small.
 - **Data needed:** Public scholarship guidelines and announcements, saved as PDFs or web pages with their publication dates.
 - **Compute needed:** Colab GPU for a small open model, or a hosted API.
 - **Biggest risk:** A wrong "you don't qualify" answer could make a student skip a real chance. Guidelines also change every year.
-- **Team interest:** _/5 · **Feasibility:** 4/5
+- **Team interest:** 4/5 · **Feasibility:** 4/5
 
 
 ## 3. Government spending anomaly finder
@@ -37,4 +68,4 @@ provinces, the dataset is also small.
 - **Data needed:** Bid notices and contract awards from the [PhilGEPS Open Data portal](https://philgeps.gov.ph/CmsHomePages/open-data); COA annual audit reports to check our flags against.
 - **Compute needed:** Laptop; Python with pandas and scikit-learn (Isolation Forest, simple statistical outlier rules).
 - **Biggest risk:** No answer key: there is no official list of "bad" contracts. PhilGEPS records are also incomplete, with missing prices or suppliers.
-- **Team interest:** _/5 · **Feasibility:** 3/5
+- **Team interest:** 4/5 · **Feasibility:** 3/5
